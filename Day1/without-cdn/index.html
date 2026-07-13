@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngularJS without CDN</title>
+    <script src="lib/angular.min.js"></script>
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div ng-controller="MainController">
+        <h1>{{ greeting }}</h1>
+        <p>Welcome to IIT DHOLAKPUR</p>
+        <label>DO NOT FUCKIN ENTER YOUR NAME: </label>
+        <input type="text" ng-model="userName" placeholder="Type your name here">
+        <p ng-show="userName">Hello, {{ userName }}! It's very unfortunate to meet you.</p>
+    </div>
+</body>
+
+</html>
