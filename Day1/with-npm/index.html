@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AngularJS with NPM</title>
-    <!-- Loading AngularJS directly from the node_modules directory -->
     <script src="node_modules/angular/angular.min.js"></script>
-    <!-- Loading our custom script -->
     <script src="app.js"></script>
 </head>
 
@@ -15,10 +13,10 @@
     <div ng-controller="MainController">
         <h1>{{ greeting }}</h1>
         <p>This project uses npm package manager to install and manage AngularJS!</p>
-        
+
         <label>Enter your name: </label>
         <input type="text" ng-model="userName" placeholder="Type your name here">
-        
+
         <p ng-show="userName">Hello, {{ userName }}! Node.js makes package management easy.</p>
     </div>
 </body>
