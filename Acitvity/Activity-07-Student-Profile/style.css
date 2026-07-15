@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+    margin: 20px;
+}
+
+h1, h2, h3 {
+    color: #333;
+}
+
+.card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    background-color: #f9f9f9;
+    margin-bottom: 20px;
+    width: 300px;
+}
+
+.edit-panel {
+    border: 1px solid #ccc;
+    padding: 15px;
+    background-color: #eef;
+    width: 300px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 5px;
+}

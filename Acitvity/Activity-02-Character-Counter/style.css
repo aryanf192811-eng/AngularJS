@@ -1,0 +1,31 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+    margin: 20px;
+}
+
+h1 {
+    color: #333;
+}
+
+textarea {
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+textarea.over-limit {
+    border: 2px solid red;
+    background-color: #ffeeee;
+}
+
+.warning {
+    color: red;
+    font-weight: bold;
+}
+
+div {
+    margin-bottom: 20px;
+}

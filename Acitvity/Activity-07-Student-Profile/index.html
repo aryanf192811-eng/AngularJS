@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" ng-app>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 7 - Student Profile</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 
+        ng-init sets initial values directly in the view.
+        Appropriate here because this activity intentionally has no controller —
+        it demonstrates binding and expressions in their rawest form.
+    -->
+    <div ng-init="
+        name = 'Aryan Fernandes';
+        roll = 'CS-2024-042';
+        marks = [78, 85, 91];
+        bonusMarks = 5;
+        scholarship = 25000
+    ">
+        <h1>Student Profile</h1>
+        <p>Using ng-init and expressions (No Controller).</p>
+
+        <div class="card">
+            <h2>{{ name | uppercase }}</h2>
+            <p>Roll No: {{ roll }}</p>
+            
+            <h3>Subject Marks</h3>
+            <ul>
+                <li ng-repeat="mark in marks track by $index">
+                    Subject {{ $index + 1 }}: {{ mark }}
+                </li>
+            </ul>
+
+            <p>
+                <strong>Average Score:</strong> 
+                {{ ((marks[0] + marks[1] + marks[2] + bonusMarks) / 3).toFixed(2) }}
+            </p>
+
+            <p>
+                <strong>Scholarship:</strong> 
+                {{ scholarship | currency:'₹ ' }}
+            </p>
+        </div>
+
+        <div class="edit-panel">
+            <h3>Edit Details</h3>
+            <label>Name: </label>
+            <input type="text" ng-model="name"><br><br>
+            
+            <label>Bonus Marks: </label>
+            <input type="number" ng-model="bonusMarks" min="0" max="20"><br><br>
+            
+            <label>Scholarship (₹): </label>
+            <input type="number" ng-model="scholarship" min="0">
+        </div>
+    </div>
+</body>
+
+</html>

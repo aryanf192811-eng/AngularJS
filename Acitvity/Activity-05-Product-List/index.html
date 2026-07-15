@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="productListApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 5 - Product List</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div ng-controller="ProductController">
+        <h1>Product Catalog</h1>
+        <p>Browse our products.</p>
+
+        <div>
+            <label>Search Products: </label>
+            <input type="text" ng-model="search" placeholder="Search by name...">
+        </div>
+
+        <div>
+            <p>Showing {{(products | filter:search).length}} of {{products.length}} products</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th ng-click="setSort('name')">Name {{ sortField === 'name' ? (sortDesc ? '▼' : '▲') : '' }}</th>
+                    <th ng-click="setSort('category')">Category {{ sortField === 'category' ? (sortDesc ? '▼' : '▲') : '' }}</th>
+                    <th ng-click="setSort('price')">Price {{ sortField === 'price' ? (sortDesc ? '▼' : '▲') : '' }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="product in products | filter:search | orderBy:sortField:sortDesc track by $index">
+                    <td>{{ product.name | uppercase }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>{{ product.price | currency:'₹ ' }}</td>
+                </tr>
+                <tr ng-if="(products | filter:search).length === 0">
+                    <td colspan="3">No products found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

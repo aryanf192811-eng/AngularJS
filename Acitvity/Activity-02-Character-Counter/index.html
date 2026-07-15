@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="characterCounterApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 2 - Character Counter</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div ng-controller="CounterController">
+        <h1>Live Character Counter</h1>
+        <p>Type a message below to see the character count update.</p>
+
+        <div>
+            <label>Message: </label><br>
+            <textarea ng-model="message" ng-class="{'over-limit': isOverLimit()}" rows="4" cols="50" placeholder="Type here..."></textarea>
+        </div>
+
+        <p>Character count: {{ message.length }} / {{ characterLimit }}</p>
+        
+        <p class="warning" ng-show="isOverLimit()">Warning: You have exceeded the character limit!</p>
+
+        <div>
+            <h3>Live Preview:</h3>
+            <p>{{ message ? message : 'Nothing typed yet...' }}</p>
+        </div>
+
+        <div>
+            <h3>Uppercase Filter:</h3>
+            <p>{{ message | uppercase }}</p>
+        </div>
+    </div>
+</body>
+
+</html>

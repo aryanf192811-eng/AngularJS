@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="contactListApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3 - Contact List</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div ng-controller="ContactController">
+        <h1>Contact List</h1>
+        <p>Manage your contacts below.</p>
+
+        <div>
+            <label>Search: </label>
+            <input type="text" ng-model="search" placeholder="Search contacts...">
+        </div>
+
+        <div>
+            <p>Showing {{(contacts | filter:search).length}} of {{contacts.length}} contacts</p>
+        </div>
+
+        <ul>
+            <li ng-repeat="contact in contacts | filter:search track by $index">
+                <span>{{ $index + 1 }}. {{ contact.name }} - {{ contact.phone }}</span>
+                <button ng-click="removeContact(contacts.indexOf(contact))">Delete</button>
+            </li>
+            <li ng-if="(contacts | filter:search).length === 0">No contacts found.</li>
+        </ul>
+
+        <div>
+            <h3>Add New Contact</h3>
+            <label>Name: </label>
+            <input type="text" ng-model="newContact.name" placeholder="John Doe"><br><br>
+            <label>Phone: </label>
+            <input type="text" ng-model="newContact.phone" placeholder="123-456-7890"><br><br>
+            <button ng-click="addContact()" ng-disabled="!newContact.name || !newContact.phone">Add Contact</button>
+        </div>
+    </div>
+</body>
+
+</html>

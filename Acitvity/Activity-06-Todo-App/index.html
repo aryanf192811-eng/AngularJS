@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="todoApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 6 - Todo App Capstone</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div ng-controller="TodoController">
+        <h1>Todo App</h1>
+        <p>Your simple task manager.</p>
+
+        <div>
+            <h3>Add Task</h3>
+            <input type="text" ng-model="newTaskText" placeholder="What needs to be done?" ng-keydown="$event.keyCode === 13 && addTask()">
+            <select ng-model="newCategory" ng-options="c.value as c.label for c in categories"></select>
+            <button ng-click="addTask()" ng-disabled="!newTaskText">Add</button>
+        </div>
+
+        <div>
+            <h3>Filters</h3>
+            <button ng-click="filterStatus = 'all'" ng-style="filterStatus === 'all' && {'font-weight':'bold'}">All</button>
+            <button ng-click="filterStatus = 'active'" ng-style="filterStatus === 'active' && {'font-weight':'bold'}">Active</button>
+            <button ng-click="filterStatus = 'completed'" ng-style="filterStatus === 'completed' && {'font-weight':'bold'}">Completed</button>
+        </div>
+
+        <hr>
+
+        <div>
+            <p>Tasks completed: {{ completedCount() }} / {{ tasks.length }}</p>
+        </div>
+
+        <ul>
+            <li ng-repeat="task in visibleTasks() | orderBy:'text' track by task.id" ng-class="{'done': task.done}">
+                <input type="checkbox" ng-model="task.done" ng-change="saveTasks()">
+                
+                <span ng-show="!task.editing" class="task-text">
+                    {{ task.text }} ({{ task.category }})
+                </span>
+
+                <input type="text" ng-show="task.editing" ng-model="task.editText" 
+                       ng-blur="commitEdit(task)" 
+                       ng-keydown="$event.keyCode === 13 && commitEdit(task); $event.keyCode === 27 && cancelEdit(task)">
+                
+                <button ng-show="!task.editing" ng-click="startEdit(task)">Edit</button>
+                <button ng-click="deleteTask($index)">Delete</button>
+            </li>
+            
+            <li ng-if="visibleTasks().length === 0">No tasks in this view.</li>
+        </ul>
+
+        <div>
+            <button ng-click="clearCompleted()" ng-show="completedCount() > 0">Clear Completed</button>
+        </div>
+    </div>
+</body>
+
+</html>

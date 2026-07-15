@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="loginApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 8 - Login Greeting</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div ng-controller="LoginController">
+        <h1>Login Greeting</h1>
+        <p>Controllers, scopes, and ng-show.</p>
+
+        <div>
+            <label>Your Name: </label>
+            <input type="text" ng-model="name" placeholder="e.g. Aryan Fernandes"><br><br>
+            
+            <label>Favourite Subject: </label>
+            <input type="text" ng-model="subject" placeholder="e.g. AngularJS">
+        </div>
+
+        <div ng-show="isReady()" class="greeting-box">
+            <h2>Welcome, {{ name | uppercase }}!</h2>
+            <p>Great choice studying <strong>{{ subject }}</strong> — keep it up.</p>
+        </div>
+
+        <!-- Child Controller demonstrating scope inheritance -->
+        <div ng-controller="BadgeController" class="badge-box">
+            <h3>Identity Badge (Child Controller)</h3>
+            <p>This box reads <code>name</code> from the parent LoginController via scope inheritance.</p>
+            
+            <p>
+                <strong>Name:</strong> 
+                {{ name ? (name | uppercase) : 'Waiting for name...' }}
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

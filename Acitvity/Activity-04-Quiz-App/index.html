@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="quizApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 4 - Quiz App</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div ng-controller="QuizController">
+        <h1>AngularJS Quiz</h1>
+        <p>Test your knowledge.</p>
+
+        <div class="question-container" ng-repeat="question in questions track by $index">
+            <h3>Question {{ $index + 1 }}: {{ question.text }}</h3>
+            <ul>
+                <li ng-repeat="option in question.options track by $index">
+                    <button 
+                        ng-click="answer(question, $index)" 
+                        ng-disabled="question.answered"
+                        ng-class="optionClass(question, $index)">
+                        {{ option }}
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div ng-show="quizComplete" class="results">
+            <h2>Quiz Complete!</h2>
+            <p>Your Score: {{ score }} out of {{ questions.length }}</p>
+            <button ng-click="restart()">Try Again</button>
+        </div>
+    </div>
+</body>
+
+</html>
