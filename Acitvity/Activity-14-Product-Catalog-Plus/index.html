@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="catalogApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 14 - Product Catalog+</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Product Catalog+ (Mini-Project)</h1>
+        
+        <div class="bonus-explanation">
+            <strong>Bonus Explanation:</strong><br>
+            <em>Directive:</em> I added a reusable <code>product-card</code> directive because it encapsulates the HTML layout, styles, and logic of displaying a product, making the main catalog template much cleaner. I used an isolated scope with <code>=</code> for the item data and <code>&</code> for the action so the same directive can be used for "Add to Cart" in the catalog and "Remove from Cart" in the cart.<br>
+            <em>Filter:</em> The <code>discount</code> filter was added to clearly separate the presentation logic of calculating sale prices from the controller's business logic, keeping templates declarative and simple.
+        </div>
+
+        <div class="grid">
+            <!-- Catalog Panel -->
+            <div ng-controller="CatalogController" class="panel">
+                <div class="panel-header">
+                    <h2>Catalog</h2>
+                    <div class="filter-controls">
+                        <label>Filter by Category: </label>
+                        <select ng-model="selectedCategory" ng-options="cat for cat in categories">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="product-list">
+                    <!-- Live filtering the catalog based on category -->
+                    <div ng-repeat="product in products | filter: (selectedCategory ? {category: selectedCategory} : {}) track by product.id" class="product-item">
+                        <product-card 
+                            item-data="product" 
+                            action-label="Add to Cart"
+                            on-action="addToCart(item)">
+                        </product-card>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Panel -->
+            <div ng-controller="CartController" class="panel cart-panel">
+                <h2>Shopping Cart</h2>
+                
+                <div class="cart-list">
+                    <div ng-repeat="item in cart track by $index" class="cart-item">
+                        <!-- Reusing the product-card directive in the cart for consistency, but with a different action -->
+                        <product-card 
+                            item-data="item" 
+                            action-label="Remove"
+                            btn-class="remove-btn"
+                            on-action="removeFromCart($index)">
+                        </product-card>
+                    </div>
+                    <div ng-if="cart.length === 0" class="empty-msg">Your cart is empty. Add some products!</div>
+                </div>
+
+                <div class="cart-total" ng-if="cart.length > 0">
+                    <strong>Total: {{ getTotal() | currency }}</strong>
+                    <button class="clear-btn" ng-click="clearCart()">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

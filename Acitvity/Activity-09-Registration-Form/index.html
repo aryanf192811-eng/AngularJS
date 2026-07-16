@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="registrationApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 9 - Validated Registration Form</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body ng-controller="RegistrationController">
+    <div class="container">
+        <h1>Registration Form</h1>
+        
+        <div class="success-box" ng-show="isSubmitted">
+            Registration successful! Welcome aboard.
+        </div>
+
+        <form name="regForm" ng-submit="submitForm()" novalidate>
+            <!-- Name Field -->
+            <div class="form-group">
+                <label>Name (Letters only):</label>
+                <input type="text" name="userName" ng-model="user.name" required pattern="^[a-zA-Z\s]+$">
+                <div class="error-msg" ng-show="regForm.userName.$touched && regForm.userName.$invalid">
+                    <span ng-show="regForm.userName.$error.required">Name is required.</span>
+                    <span ng-show="regForm.userName.$error.pattern">Name can only contain letters and spaces.</span>
+                </div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" name="userEmail" ng-model="user.email" required>
+                <div class="error-msg" ng-show="regForm.userEmail.$touched && regForm.userEmail.$invalid">
+                    <span ng-show="regForm.userEmail.$error.required">Email is required.</span>
+                    <span ng-show="regForm.userEmail.$error.email">Please enter a valid email address.</span>
+                </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label>Password (6-20 characters):</label>
+                <input type="password" name="userPassword" ng-model="user.password" required ng-minlength="6" ng-maxlength="20">
+                <div class="error-msg" ng-show="regForm.userPassword.$touched && regForm.userPassword.$invalid">
+                    <span ng-show="regForm.userPassword.$error.required">Password is required.</span>
+                    <span ng-show="regForm.userPassword.$error.minlength">Password must be at least 6 characters.</span>
+                    <span ng-show="regForm.userPassword.$error.maxlength">Password cannot exceed 20 characters.</span>
+                </div>
+            </div>
+
+            <!-- Age Field -->
+            <div class="form-group">
+                <label>Age (18-100):</label>
+                <input type="number" name="userAge" ng-model="user.age" required min="18" max="100">
+                <div class="error-msg" ng-show="regForm.userAge.$touched && regForm.userAge.$invalid">
+                    <span ng-show="regForm.userAge.$error.required">Age is required.</span>
+                    <span ng-show="regForm.userAge.$error.min">You must be at least 18 years old.</span>
+                    <span ng-show="regForm.userAge.$error.max">Age cannot exceed 100.</span>
+                </div>
+            </div>
+
+            <button type="submit" ng-disabled="regForm.$invalid">Register</button>
+        </form>
+    </div>
+</body>
+</html>

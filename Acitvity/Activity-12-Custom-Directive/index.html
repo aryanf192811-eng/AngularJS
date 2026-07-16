@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="directiveApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 12 - Custom Directive</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body ng-controller="MainController">
+    <div class="container">
+        <h1>Product Directives</h1>
+        
+        <div class="selected-item" ng-show="selectedProduct">
+            You clicked on: <strong>{{ selectedProduct.name }}</strong> 
+            (Price: {{ selectedProduct.price | currency }})
+        </div>
+
+        <div class="products-grid">
+            <!-- Using the custom directive 3 times -->
+            <product-card 
+                title-text="{{ product1.name }}" 
+                item-data="product1" 
+                on-select="handleSelect(item)">
+            </product-card>
+
+            <product-card 
+                title-text="{{ product2.name }}" 
+                item-data="product2" 
+                on-select="handleSelect(item)">
+            </product-card>
+
+            <product-card 
+                title-text="{{ product3.name }}" 
+                item-data="product3" 
+                on-select="handleSelect(item)">
+            </product-card>
+        </div>
+    </div>
+</body>
+</html>

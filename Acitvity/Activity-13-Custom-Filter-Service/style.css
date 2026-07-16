@@ -1,0 +1,126 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.grid {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    flex: 2;
+}
+
+.cart-panel {
+    flex: 1;
+    background: #e9ecef;
+}
+
+.note {
+    font-size: 0.85em;
+    color: #666;
+    font-style: italic;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+.product-list {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    width: 150px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9em;
+    margin: 5px 0;
+}
+
+.discount-price {
+    color: #d9534f;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin: 5px 0 15px 0;
+}
+
+button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+.cart-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cart-list li {
+    background: white;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.small-btn {
+    background-color: #dc3545;
+    width: auto;
+    padding: 2px 8px;
+    margin-left: 10px;
+}
+
+.small-btn:hover {
+    background-color: #c82333;
+}
+
+.empty-msg {
+    text-align: center;
+    color: #777;
+    background: transparent !important;
+}
+
+.cart-total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #ccc;
+    text-align: right;
+    font-size: 1.2em;
+}

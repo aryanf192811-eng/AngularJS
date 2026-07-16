@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="profileApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 11 - Registration & Profile System</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body ng-controller="MainController">
+    <div class="header">
+        <h2>{{ appName }}</h2>
+    </div>
+
+    <div class="container">
+        
+        <!-- Registration Screen -->
+        <div ng-show="currentView === 'registration'" ng-controller="RegistrationController">
+            <h3>Registration</h3>
+            
+            <form name="regForm" ng-submit="submitRegistration()" novalidate>
+                <div class="form-group">
+                    <label>Name:</label>
+                    <input type="text" name="userName" ng-model="user.name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Salary Expectation:</label>
+                    <input type="number" name="userSalary" ng-model="user.salary" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Join Date:</label>
+                    <input type="date" name="userDate" ng-model="user.joinDate" required>
+                </div>
+
+                <button type="submit" ng-disabled="regForm.$invalid">Register User</button>
+            </form>
+        </div>
+
+        <!-- Profile Screen -->
+        <div ng-show="currentView === 'profile'" ng-controller="ProfileController">
+            <h3>User Profile</h3>
+            
+            <div class="success-box" ng-show="showSuccess">
+                Profile updated successfully!
+            </div>
+            
+            <div ng-show="!isEditing">
+                <p><strong>Name:</strong> {{ currentUser.name }}</p>
+                <p><strong>Salary:</strong> {{ currentUser.salary | currency }}</p>
+                <p><strong>Join Date:</strong> {{ currentUser.joinDate | date:'longDate' }}</p>
+                <button type="button" ng-click="editProfile()">Edit Profile</button>
+            </div>
+            
+            <div ng-show="isEditing">
+                <h4>Edit Mode</h4>
+                <form name="editForm" ng-submit="saveProfile()" novalidate>
+                    <div class="form-group">
+                        <label>Name:</label>
+                        <input type="text" name="editName" ng-model="editUser.name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Salary Expectation:</label>
+                        <input type="number" name="editSalary" ng-model="editUser.salary" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Join Date:</label>
+                        <input type="date" name="editDate" ng-model="editUser.joinDate" required>
+                    </div>
+
+                    <button type="submit" ng-disabled="editForm.$invalid">Save Profile</button>
+                    <button type="button" class="cancel-btn" ng-click="cancelEdit()">Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="activity-log" ng-controller="LogController">
+            <h4>Activity Log</h4>
+            <ul>
+                <li ng-repeat="log in logs track by $index">
+                    [{{ log.timestamp | date:'shortTime' }}] {{ log.message }}
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>

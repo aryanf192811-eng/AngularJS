@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="validatorApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 10 - Custom Validator & Service</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body ng-controller="RegistrationController">
+    <div class="container">
+        <h1>Advanced Registration</h1>
+        
+        <div class="success-box" ng-show="isSubmitted">
+            Registration successful! Welcome aboard.
+        </div>
+
+        <form name="regForm" ng-submit="submitForm()" novalidate>
+            
+            <!-- Username Field with Async Validation -->
+            <div class="form-group">
+                <label>Username:</label>
+                <input type="text" name="userName" ng-model="user.username" required 
+                       username-available ng-model-options="{ debounce: 500 }">
+                
+                <span class="pending-msg" ng-show="regForm.userName.$pending.usernameAvailable">
+                    Checking availability...
+                </span>
+                
+                <div class="error-msg" ng-show="regForm.userName.$touched && regForm.userName.$invalid">
+                    <span ng-show="regForm.userName.$error.required">Username is required.</span>
+                    <span ng-show="regForm.userName.$error.usernameAvailable">Username is already taken.</span>
+                </div>
+            </div>
+
+            <!-- Password Field with Strength Validation -->
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" name="userPassword" ng-model="user.password" required 
+                       password-strength>
+                <div class="error-msg" ng-show="regForm.userPassword.$touched && regForm.userPassword.$invalid">
+                    <span ng-show="regForm.userPassword.$error.required">Password is required.</span>
+                    <span ng-show="regForm.userPassword.$error.passwordStrength">
+                        Password must contain at least one uppercase letter and one number.
+                    </span>
+                </div>
+            </div>
+
+            <!-- Confirm Password Field with Match Validation -->
+            <div class="form-group">
+                <label>Confirm Password:</label>
+                <input type="password" name="confirmPassword" ng-model="user.confirmPassword" required 
+                       password-match="user.password">
+                <div class="error-msg" ng-show="regForm.confirmPassword.$touched && regForm.confirmPassword.$invalid">
+                    <span ng-show="regForm.confirmPassword.$error.required">Please confirm your password.</span>
+                    <span ng-show="regForm.confirmPassword.$error.passwordMatch">Passwords do not match.</span>
+                </div>
+            </div>
+
+            <button type="submit" ng-disabled="regForm.$invalid || regForm.$pending">Register</button>
+        </form>
+    </div>
+</body>
+</html>
